@@ -1,0 +1,10 @@
+# Makefile for OVS FreeBSD Datapath
+#
+# Build: make -f Makefile.datapath
+# Clean: make -f Makefile.datapath clean
+
+KMOD=	ovs_datapath
+SRCS=	datapath_freebsd.c
+
+# Include FreeBSD kernel module build system
+.include <bsd.kmod.mk>
