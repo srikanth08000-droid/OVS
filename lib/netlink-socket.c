@@ -463,6 +463,14 @@ nl_sock_mcgroup(struct nl_sock *sock, unsigned int multicast_group, bool join)
 int
 nl_sock_join_mcgroup(struct nl_sock *sock, unsigned int multicast_group)
 {
+#ifdef __FreeBSD__
+    /* FreeBSD netlink: Multicast group 0 is not supported. The lookup function
+     * nl_lookup_genl_mcgroup() sets multicast_group to 0 when multicast groups
+     * are not available on FreeBSD, so we silently succeed here. */
+    if (multicast_group == 0) {
+        return 0;
+    }
+#endif
 #ifdef _WIN32
     /* Set the socket type as a "multicast" socket */
     sock->read_ioctl = OVS_IOCTL_READ_EVENT;
